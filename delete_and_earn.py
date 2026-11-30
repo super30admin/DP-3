@@ -20,4 +20,19 @@ class Solution:
         for i in range(2, len(freq)):
             dp[i] = max(dp[i-1], freq[i] + dp[i-2])
         return dp[max_val]
-        
+
+# Optimizing space: O(1) using variables since we only want the curr and prev values. we need not need an array for that.
+
+class Solution:
+    def deleteAndEarn(self, nums: list[int]) -> int:
+        max_val = max(nums)
+        freq = [0] * (max_val + 1)
+        for i in nums:
+            freq[i] += i
+        prev = freq[0]
+        curr = max(prev, freq[1])
+        for i in range(2, len(freq)):
+            temp = curr
+            curr = max(curr, freq[i] + prev)
+            prev = temp
+        return curr
